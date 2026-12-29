@@ -33,6 +33,10 @@ jobs:
           node --check lib/branding.js
           node --check lib/Signal/lid-mapping.js
           node --check lib/Utils/jid-resolver.js
+          node --check lib/Utils/session-pool.js
+          node --check lib/Utils/command-loader.js
+          node --check lib/Utils/rate-limiter.js
+          node --check lib/Socket/message-builder.js
           node --check lib/Utils/terminal.js
           node --check lib/Utils/use-sqlite-auth-state.js
           node --check lib/Store/make-cache-manager-store.js
@@ -44,6 +48,9 @@ jobs:
           node tests/lid-resolver.mjs
           node tests/terminal.mjs
           node tests/pairing.mjs
+          node tests/feature-utilities.mjs
+          npm test
+          npm run build
 
       - name: Validate package contents
         run: npm pack --dry-run --ignore-scripts
