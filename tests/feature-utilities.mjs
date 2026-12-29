@@ -32,6 +32,7 @@ const pool = createSessionPool({
 })
 const sock = await pool.add('alpha')
 assert.equal(sock.id, 'alpha')
+assert.equal(await pool.add('alpha'), sock, 'adding an active session must reuse its existing socket')
 assert.equal(pool.get('alpha'), sock)
 assert.deepEqual(pool.list(), ['alpha'])
 assert.equal(pool.remove('alpha'), true)
