@@ -57,6 +57,7 @@ Omit the second argument to let the library generate a code. Use the phone numbe
 - Native reply buttons using the current `replyButtons` message shape
 - Native interactive list messages
 - Rich-response and raw message helpers
+- AI-style content builders for tables, lists, syntax-highlighted code, LaTeX, inline LaTeX images and unified responses
 - Media albums and status-mention helper
 - Action polls with poll-action lookup
 - Sequential multi-recipient broadcast helper with optional delay
