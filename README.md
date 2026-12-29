@@ -1,8 +1,8 @@
 # @iamvanss/baileys
 
-A customised WhatsApp Web API library in the Baileys ecosystem, with the familiar socket/event model plus pairing, storage, identity-resolution and message-building helpers.
+A STAIN-enhanced WhatsApp Web API library that delegates protocol and connection handling to the official security-patched Baileys 7.3.1 engine, with pairing validation, rich-message helpers, auth storage, session management and developer utilities.
 
-> **Upstream compatibility note:** official Baileys is at **v7.3.1**. This fork is maintained independently; do not assume it automatically contains every upstream fix or protocol change. Compare and test upstream changes before production deployment.
+> **Protocol baseline:** this package uses the official `@whiskeysockets/baileys` **7.3.1** engine for connection, protocol and message delivery. STAIN-specific helpers wrap that engine. Upgrade this pinned dependency only after reviewing upstream security notes and rerunning the suite.
 
 ## Install
 
@@ -121,7 +121,7 @@ The repository's CI performs JavaScript syntax checks, smoke tests and a package
 
 Official release notes: https://github.com/WhiskeySockets/Baileys/releases
 
-The upstream v7.3.1 release fixes security issues affecting versions up to v7.3.0. Keep this fork's protocol code and dependencies aligned with reviewed upstream releases, preserve upstream notices, and run the full test suite before publishing. Do not install obfuscated third-party button packages; use the library's own supported interactive-message API.
+The upstream v7.3.1 release fixes six security issues affecting versions up to v7.3.0. This fork delegates protocol handling to the pinned upstream package instead of maintaining a separate divergent protocol implementation. Review release notes before changing the dependency, preserve upstream notices, and run the full test suite before publishing. Do not install obfuscated third-party button packages; use the library's own supported interactive-message API.
 
 ## Project
 
