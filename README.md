@@ -68,6 +68,59 @@ Omit the second argument to let the library generate a code. Use the phone numbe
 
 Button and interactive-message rendering depends on WhatsApp client, account type and protocol behaviour. Keep button counts within the supported limit; verify every message type against current Android, iOS and Web clients before relying on it in production.
 
+#### Reply buttons
+
+```js
+await sock.sendButtonsMessage(jid, {
+  text: 'What do you want to do?',
+  footer: 'STAIN',
+  buttons: [
+    { id: 'help', text: 'Help' },
+    { id: 'status', text: 'Status' }
+  ]
+})
+```
+
+#### Native list
+
+```js
+await sock.sendListMessage(jid, {
+  text: 'Choose a section',
+  buttonText: 'Open menu',
+  sections: [{
+    title: 'Main',
+    rows: [
+      { id: 'profile', title: 'Profile', description: 'View your profile' },
+      { id: 'settings', title: 'Settings', description: 'Change preferences' }
+    ]
+  }]
+})
+```
+
+#### Carousel
+
+```js
+await sock.sendCarouselMessage(jid, {
+  text: 'Choose a card',
+  cards: [
+    {
+      title: 'Documentation',
+      body: 'Read the guide',
+      image: 'https://example.com/docs.jpg',
+      buttons: [{ id: 'docs', text: 'Open docs' }]
+    },
+    {
+      title: 'Support',
+      body: 'Get help',
+      image: 'https://example.com/support.jpg',
+      buttons: [{ id: 'support', text: 'Get help' }]
+    }
+  ]
+})
+```
+
+The button, list and carousel helpers use the official engine's current interactive-message API. The separate `sendRichResponse()` helper builds WhatsApp's specialised rich-response payload; treat it as experimental because rendering depends on WhatsApp's private client-side support.
+
 ### Authentication storage
 The SQLite helper uses the built-in `node:sqlite` module. SQLite contents are not application-encrypted by this helper, so protect the database with operating-system permissions and encrypted storage where appropriate. Back up session data securely.
 
