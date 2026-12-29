@@ -2,7 +2,7 @@ name: Verify @iamvanss/baileys
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/upstream-7.3.1-rich-messages]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,9 +29,15 @@ jobs:
           node --check lib/Socket/index.js
           node --check lib/Features/channel-force-join.js
           node --check lib/Features/pairing.js
+          node --check tests/pairing.mjs
           node --check lib/branding.js
           node --check lib/Signal/lid-mapping.js
           node --check lib/Utils/jid-resolver.js
+          node --check lib/Utils/session-pool.js
+          node --check lib/Utils/command-loader.js
+          node --check lib/Utils/rate-limiter.js
+          node --check lib/Socket/message-builder.js
+          node --check tests/message-builder.mjs
           node --check lib/Utils/terminal.js
           node --check lib/Utils/use-sqlite-auth-state.js
           node --check lib/Store/make-cache-manager-store.js
@@ -44,6 +48,11 @@ jobs:
           node tests/auth-state.mjs
           node tests/lid-resolver.mjs
           node tests/terminal.mjs
+          node tests/pairing.mjs
+          node tests/feature-utilities.mjs
+          node tests/message-builder.mjs
+          npm test
+          npm run build
 
       - name: Validate package contents
         run: npm pack --dry-run --ignore-scripts

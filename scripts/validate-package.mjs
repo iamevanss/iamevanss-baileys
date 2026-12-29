@@ -7,6 +7,10 @@ const required = [
   'lib/Socket/index.js',
   'lib/Features/pairing.js',
   'lib/Features/channel-force-join.js',
+  'lib/Utils/session-pool.js',
+  'lib/Utils/command-loader.js',
+  'lib/Utils/rate-limiter.js',
+  'lib/Utils/sticker.js',
   'lib/branding.js',
   'lib/Utils/use-sqlite-auth-state.js',
   'lib/Store/make-cache-manager-store.js',
@@ -19,6 +23,7 @@ const required = [
 const pkg = JSON.parse(await readFile('package.json', 'utf8'))
 assert.equal(pkg.name, '@iamvanss/baileys')
 assert.equal(pkg.license, 'MIT')
+assert.equal(pkg.dependencies['@whiskeysockets/baileys'], '7.3.1')
 assert.equal(pkg.main, 'lib/index.js')
 assert.ok(pkg.files.includes('lib/**/*'))
 assert.ok(pkg.files.includes('WAProto/**/*'))
@@ -31,6 +36,10 @@ const sourceFiles = [
   'lib/Utils/use-sqlite-auth-state.js',
   'lib/Features/pairing.js',
   'lib/Features/channel-force-join.js',
+  'lib/Utils/session-pool.js',
+  'lib/Utils/command-loader.js',
+  'lib/Utils/rate-limiter.js',
+  'lib/Utils/sticker.js',
   'lib/branding.js'
 ]
 
