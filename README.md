@@ -1,45 +1,71 @@
 # @iamvanss/baileys
 
-A customized WhatsApp Web API library built on the Baileys ecosystem. It keeps the familiar Baileys developer experience while adding pairing, authentication, connection, storage, protocol, and utility improvements.
+A customised WhatsApp Web API library in the Baileys ecosystem, with the familiar socket/event model plus pairing, storage, identity-resolution and message-building helpers.
+
+> **Upstream compatibility note:** official Baileys is at **v7.3.1**. This fork is maintained independently; do not assume it automatically contains every upstream fix or protocol change. Compare and test upstream changes before production deployment.
 
 ## Install
 
-```bash
+```sh
 npm install @iamvanss/baileys
 ```
 
-## Highlights
+Use a supported Node.js release. The SQLite auth helper requires a Node version with built-in `node:sqlite` (Node 22.5 or newer).
 
-- Multi-device WhatsApp Web support
-- QR login
-- Pairing-code login with optional custom 8-character codes
-- Session persistence and reconnection handling
-- WhatsApp Rust Bridge support
-- Reduced protobuf footprint where practical
-- `makeInMemoryStore` and persistent store utilities
-- Cache-manager store support
-- SQLite authentication state
-- Communities
-- Interop
-- Privacy APIs
-- GraphQL support
-- Newsletter support
-- MEX protocol utilities
-- Luxu protocol utilities
-- Advanced message-builder APIs
-- Familiar Baileys-compatible socket architecture
-
-## Pairing code
+## Quick start
 
 ```js
-const code = await sock.requestPairingCode('234XXXXXXXXXX')
+import makeWASocket, { useMultiFileAuthState } from '@iamvanss/baileys'
+
+const { state, saveCreds } = await useMultiFileAuthState('./auth')
+const sock = makeWASocket({ auth: state })
+
+sock.ev.on('creds.update', saveCreds)
+sock.ev.on('connection.update', ({ connection, qr }) => {
+  if (qr) console.log('Scan this QR code using WhatsApp Linked Devices')
+  if (connection === 'open') console.log('WhatsApp connected')
+})
 ```
 
-Custom 8-character pairing codes are supported by the pairing layer when a custom code is supplied through the socket implementation.
+For persistent deployment, keep auth files outside public directories, restrict filesystem permissions, and never commit session credentials.
 
-## Authentication
+## Pairing
 
-For normal deployments, use a persistent authentication state. SQLite authentication is available through `useSqliteAuthState` and uses Node's built-in `node:sqlite` support.
+QR login and phone-number pairing are available. The optional custom pairing code must be exactly eight characters and use the supported Crockford alphabet. It is trimmed and normalised to uppercase before being sent.
+
+```js
+const code = await sock.requestPairingCode('234XXXXXXXXXX', 'AB12CDEF')
+console.log(code)
+```
+
+Omit the second argument to let the library generate a code. Use the phone number in international format without a leading plus sign, and request the code only after the socket is ready for pairing.
+
+## Feature overview
+
+### Connection and identity
+- Multi-device socket architecture and connection events
+- QR and phone-number pairing
+- Multi-file authentication state
+- SQLite authentication state with migration support
+- LID / phone-number resolution helpers
+- Communities, privacy, interop and GraphQL socket layers
+- Newsletter and MEX-related utilities present in the source tree
+- Terminal connection UI and STAIN branding
+
+### Messages and media
+- Standard text, media, location, contact, poll and forwarding flows supported by the underlying socket
+- Native reply buttons using the current `replyButtons` message shape
+- Native interactive list messages
+- Rich-response and raw message helpers
+- Media albums and status-mention helper
+- Action polls with poll-action lookup
+- Sequential multi-recipient broadcast helper with optional delay
+- Cache-manager and in-memory store utilities
+
+Button and interactive-message rendering depends on WhatsApp client, account type and protocol behaviour. Keep button counts within the supported limit; verify every message type against current Android, iOS and Web clients before relying on it in production.
+
+### Authentication storage
+The SQLite helper uses the built-in `node:sqlite` module. SQLite contents are not application-encrypted by this helper, so protect the database with operating-system permissions and encrypted storage where appropriate. Back up session data securely.
 
 ```js
 import makeWASocket, { useSqliteAuthState } from '@iamvanss/baileys'
@@ -49,33 +75,25 @@ const sock = makeWASocket({ auth: state })
 sock.ev.on('creds.update', saveCreds)
 ```
 
-SQLite auth requires a Node.js release that provides `node:sqlite` (Node 22.5+).
+## Development and verification
 
-## Stores
-
-The package exposes the existing in-memory store along with persistent and cache-manager based store utilities.
-
-```js
-import { makeInMemoryStore, makeCacheManagerStore } from '@iamvanss/baileys'
+```sh
+npm install --ignore-scripts
+npm test
+npm run build
+npm pack --dry-run --ignore-scripts
 ```
 
-The in-memory store also provides `writeToFile`, `readFromFile`, and `writeToFileInterval` helpers for JSON persistence.
+The repository's CI performs JavaScript syntax checks, smoke tests and a package-content check. These checks are not a live WhatsApp end-to-end test; a successful CI run does not prove every pairing, button or media flow works against current WhatsApp clients.
 
-## Terminal branding
+## Upstream updates and security
 
-The terminal banner uses the STAIN identity. The npm package and public API remain branded as `@iamvanss/baileys`.
+Official release notes: https://github.com/WhiskeySockets/Baileys/releases
 
-## Contact
+The upstream v7.3.1 release fixes security issues affecting versions up to v7.3.0. Keep this fork's protocol code and dependencies aligned with reviewed upstream releases, preserve upstream notices, and run the full test suite before publishing. Do not install obfuscated third-party button packages; use the library's own supported interactive-message API.
 
-[![Telegram](https://img.shields.io/badge/Telegram-@heisevanss-229ED9?logo=telegram&logoColor=white)](https://t.me/heisevanss)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat-25D366?logo=whatsapp&logoColor=white)](https://wa.me/2348132589873)
+## Project
 
-## Compatibility
-
-The package targets Node.js 20 or newer. Some optional features have additional runtime requirements, such as SQLite authentication requiring Node 22.5+.
-
-## License
-
-MIT. See `LICENSE`.
-
-This project incorporates open-source work from the Baileys ecosystem. Upstream copyright notices, licenses, and attribution requirements are retained where applicable. See `THIRD_PARTY_NOTICES/` for recorded upstream licenses.
+- Repository: https://github.com/iamevanss/iamevanss-baileys
+- License: MIT, with third-party notices retained in `THIRD_PARTY_NOTICES/`
+- Telegram: https://t.me/heisevanss
