@@ -61,6 +61,10 @@ Omit the second argument to let the library generate a code. Use the phone numbe
 - Action polls with poll-action lookup
 - Sequential multi-recipient broadcast helper with optional delay
 - Cache-manager and in-memory store utilities
+- Multi-session lifecycle manager with bounded reconnect backoff
+- ESM command loader with aliases and reload support
+- Conservative outbound rate limiter to reduce accidental spam
+- Sticker conversion and EXIF metadata helpers (requires FFmpeg on the host)
 
 Button and interactive-message rendering depends on WhatsApp client, account type and protocol behaviour. Keep button counts within the supported limit; verify every message type against current Android, iOS and Web clients before relying on it in production.
 
@@ -74,6 +78,33 @@ const { state, saveCreds } = await useSqliteAuthState('./auth/auth.db')
 const sock = makeWASocket({ auth: state })
 sock.ev.on('creds.update', saveCreds)
 ```
+
+### Session pool and command loader
+
+`createSessionPool()` manages multiple named sockets, reconnect backoff, logout removal and explicit cleanup. `createCommandHandler()` loads ESM command modules from a trusted directory; each module exports a `name`, an `execute(context)` function, and optional `aliases`.
+
+```js
+import { createSessionPool, createCommandHandler, createRateLimiter } from '@iamvanss/baileys'
+
+const pool = createSessionPool({ makeSocket: async sessionId => createSocketForSession(sessionId) })
+const socket = await pool.add('primary')
+const commands = await createCommandHandler(socket, { commandsDir: './commands', prefix: '.' })
+const limiter = createRateLimiter({ maxPerMinute: 8, maxPerHour: 200 })
+
+// Check before sending; only record after a send succeeds.
+const delay = limiter.getDelay('recipient@s.whatsapp.net', 'hello')
+if (delay >= 0) {
+  if (delay) await new Promise(resolve => setTimeout(resolve, delay))
+  await socket.sendMessage('recipient@s.whatsapp.net', { text: 'hello' })
+  limiter.record('recipient@s.whatsapp.net', 'hello')
+}
+
+// On shutdown:
+commands.stop()
+pool.close()
+```
+
+Use the limiter to prevent accidental bursts and repetitive sends. It is not a guarantee against account restrictions, and this library does not attempt to evade platform enforcement through identity or proxy rotation.
 
 ## Development and verification
 
