@@ -7,6 +7,10 @@ const required = [
   'lib/Socket/index.js',
   'lib/Features/pairing.js',
   'lib/Features/channel-force-join.js',
+  'lib/Utils/session-pool.js',
+  'lib/Utils/command-loader.js',
+  'lib/Utils/rate-limiter.js',
+  'lib/Utils/sticker.js',
   'lib/branding.js',
   'lib/Utils/use-sqlite-auth-state.js',
   'lib/Store/make-cache-manager-store.js',
@@ -31,6 +35,10 @@ const sourceFiles = [
   'lib/Utils/use-sqlite-auth-state.js',
   'lib/Features/pairing.js',
   'lib/Features/channel-force-join.js',
+  'lib/Utils/session-pool.js',
+  'lib/Utils/command-loader.js',
+  'lib/Utils/rate-limiter.js',
+  'lib/Utils/sticker.js',
   'lib/branding.js'
 ]
 
