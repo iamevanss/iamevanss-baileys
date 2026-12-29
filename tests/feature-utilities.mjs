@@ -4,14 +4,15 @@ import { createSessionPool } from '../lib/Utils/session-pool.js'
 
 let time = 1_000_000
 const limiter = createRateLimiter({
-  maxPerMinute: 2, maxPerHour: 3, maxPerDay: 4,
+  maxPerMinute: 10, maxPerHour: 20, maxPerDay: 40,
   minDelayMs: 0, maxDelayMs: 0, now: () => time, random: () => 0
 })
 assert.equal(limiter.getDelay('123@s.whatsapp.net', 'hello'), 0)
 limiter.record('123@s.whatsapp.net', 'hello')
 limiter.record('123@s.whatsapp.net', 'hello')
+limiter.record('123@s.whatsapp.net', 'hello')
 assert.equal(limiter.getDelay('123@s.whatsapp.net', 'hello'), -1)
-assert.equal(limiter.getStats().lastMinute, 2)
+assert.equal(limiter.getStats().lastMinute, 3)
 time += 61_000
 assert.equal(limiter.getStats().lastMinute, 0)
 limiter.reset()
