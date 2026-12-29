@@ -31,7 +31,7 @@ For persistent deployment, keep auth files outside public directories, restrict 
 
 ## Pairing
 
-QR login and phone-number pairing are available. The optional custom pairing code must be exactly eight characters and use the supported Crockford alphabet. It is trimmed and normalised to uppercase before being sent.
+QR login and phone-number pairing are available. The optional custom pairing code must be exactly eight alphanumeric characters. It is trimmed and normalised to uppercase before being sent. Generated codes use the library's Crockford-style alphabet; custom codes may use other letters and digits, including O, I, L and 0.
 
 ```js
 const code = await sock.requestPairingCode('234XXXXXXXXXX', 'AB12CDEF')
