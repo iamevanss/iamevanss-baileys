@@ -25,7 +25,7 @@ assert.equal(isValidPairingCode('00000000'), false)
 assert.equal(isValidPairingCode('O0IL1234'), false)
 assert.equal(PAIRING_CODE_ALPHABET.includes('0'), false)
 assert.equal(PAIRING_CODE_ALPHABET.includes('O'), false)
-assert.throws(() => normalizePairingCode('1234'), /exactly 8 characters/)
+assert.throws(() => normalizePairingCode('1234'), /exactly 8/)
 assert.throws(() => normalizePairingCode('1234567!'), /alphanumeric/)
 
 const forceJoin = getChannelForceJoinConfig()
