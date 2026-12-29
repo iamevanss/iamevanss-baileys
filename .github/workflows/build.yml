@@ -2,7 +2,7 @@ name: Verify @iamvanss/baileys
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/upstream-7.3.1-rich-messages]
   workflow_dispatch:
 
 permissions:
@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -45,6 +43,7 @@ jobs:
           node tests/auth-state.mjs
           node tests/lid-resolver.mjs
           node tests/terminal.mjs
+          node tests/pairing.mjs
 
       - name: Validate package contents
         run: npm pack --dry-run --ignore-scripts
