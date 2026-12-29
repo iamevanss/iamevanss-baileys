@@ -23,6 +23,7 @@ const required = [
 const pkg = JSON.parse(await readFile('package.json', 'utf8'))
 assert.equal(pkg.name, '@iamvanss/baileys')
 assert.equal(pkg.license, 'MIT')
+assert.equal(pkg.dependencies['@whiskeysockets/baileys'], '7.3.1')
 assert.equal(pkg.main, 'lib/index.js')
 assert.ok(pkg.files.includes('lib/**/*'))
 assert.ok(pkg.files.includes('WAProto/**/*'))
