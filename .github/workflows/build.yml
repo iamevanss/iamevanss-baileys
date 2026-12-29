@@ -37,6 +37,7 @@ jobs:
           node --check lib/Utils/command-loader.js
           node --check lib/Utils/rate-limiter.js
           node --check lib/Socket/message-builder.js
+          node --check tests/message-builder.mjs
           node --check lib/Utils/terminal.js
           node --check lib/Utils/use-sqlite-auth-state.js
           node --check lib/Store/make-cache-manager-store.js
@@ -49,6 +50,7 @@ jobs:
           node tests/terminal.mjs
           node tests/pairing.mjs
           node tests/feature-utilities.mjs
+          node tests/message-builder.mjs
           npm test
           npm run build
 
