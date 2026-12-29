@@ -1,3 +1,4 @@
+import { useMultiFileAuthState, useSqliteAuthState, DisconnectReason } from '../lib/index.js'
 import assert from 'node:assert/strict'
 import {
   PAIRING_CODE_LENGTH,
@@ -8,6 +9,10 @@ import {
   getChannelForceJoinConfig,
   isChannelForceJoinConfigured
 } from '../lib/index.js'
+
+assert.equal(typeof useMultiFileAuthState, 'function')
+assert.equal(typeof useSqliteAuthState, 'function')
+assert.equal(DisconnectReason.loggedOut, 401)
 
 const generated = generatePairingCode()
 assert.equal(generated.length, PAIRING_CODE_LENGTH)
