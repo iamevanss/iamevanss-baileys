@@ -36,7 +36,7 @@
     "build": "node scripts/validate-package.mjs",
     "build:proto": "sh WAProto/GenerateStatics.sh",
     "lint": "node scripts/validate-package.mjs",
-    "test": "node tests/smoke.mjs && node tests/auth-state.mjs && node tests/lid-resolver.mjs && node tests/terminal.mjs && node tests/pairing.mjs && node tests/feature-utilities.mjs",
+    "test": "node tests/smoke.mjs && node tests/auth-state.mjs && node tests/lid-resolver.mjs && node tests/terminal.mjs && node tests/pairing.mjs && node tests/feature-utilities.mjs && node tests/message-builder.mjs",
     "prepack": "node scripts/validate-package.mjs",
     "prepublishOnly": "npm test",
     "preinstall": "node ./engine-requirements.js"
