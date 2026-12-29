@@ -82,7 +82,9 @@ await sock.sendButtonsMessage(jid, {
 })
 ```
 
-#### Native list
+#### Native list / rich menu
+
+For a complete multi-section rich-menu example, incoming-selection handling notes and compatibility guidance, see [docs/RICH-MENU.md](docs/RICH-MENU.md).
 
 ```js
 await sock.sendListMessage(jid, {
