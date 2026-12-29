@@ -31,6 +31,7 @@ jobs:
           node --check lib/Socket/index.js
           node --check lib/Features/channel-force-join.js
           node --check lib/Features/pairing.js
+          node --check tests/pairing.mjs
           node --check lib/branding.js
           node --check lib/Signal/lid-mapping.js
           node --check lib/Utils/jid-resolver.js
