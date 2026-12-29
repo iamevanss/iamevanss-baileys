@@ -38,4 +38,27 @@ assert.equal(pool.remove('alpha'), true)
 assert.equal(pool.get('alpha'), undefined)
 assert.equal(pool.remove('alpha'), false)
 pool.close()
+
+let reconnectCount = 0
+let reconnectHandler
+const reconnectPool = createSessionPool({
+  makeSocket: async () => {
+    reconnectCount += 1
+    return {
+      ev: {
+        on: (name, fn) => { reconnectHandler = fn },
+        off: (name, fn) => { if (reconnectHandler === fn) reconnectHandler = null }
+      },
+      end: () => {}
+    }
+  },
+  minBackoffMs: 1,
+  maxBackoffMs: 1,
+  random: () => 0
+})
+await reconnectPool.add('retry')
+reconnectHandler({ connection: 'close', lastDisconnect: { error: { output: { statusCode: 408 } } } })
+await new Promise(resolve => setTimeout(resolve, 20))
+assert.equal(reconnectCount, 2)
+reconnectPool.close()
 console.log('Session-pool and rate-limiter tests passed')
