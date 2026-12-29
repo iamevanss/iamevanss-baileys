@@ -9,7 +9,8 @@
     "WAProto/**/*",
     "engine-requirements.js",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "THIRD_PARTY_NOTICES/**/*"
   ],
   "keywords": [
     "whatsapp",
