@@ -1,4 +1,4 @@
-name: Verify @iamvanss/baileys
+name: Verify @stainn/baileys
 
 on:
   push:
