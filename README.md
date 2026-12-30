@@ -1,4 +1,4 @@
-# @iamvanss/baileys
+# @stainn/baileys
 
 A STAIN-enhanced WhatsApp Web API library that delegates protocol and connection handling to the official security-patched Baileys 7.3.1 engine, with pairing validation, rich-message helpers, auth storage, session management and developer utilities.
 
@@ -7,7 +7,7 @@ A STAIN-enhanced WhatsApp Web API library that delegates protocol and connection
 ## Install
 
 ```sh
-npm install @iamvanss/baileys
+npm install @stainn/baileys
 ```
 
 Use a supported Node.js release. The SQLite auth helper requires a Node version with built-in `node:sqlite` (Node 22.5 or newer).
@@ -15,7 +15,7 @@ Use a supported Node.js release. The SQLite auth helper requires a Node version 
 ## Quick start
 
 ```js
-import makeWASocket, { useMultiFileAuthState } from '@iamvanss/baileys'
+import makeWASocket, { useMultiFileAuthState } from '@stainn/baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('./auth')
 const sock = makeWASocket({ auth: state })
@@ -128,7 +128,7 @@ The button, list and carousel helpers use the official engine's current interact
 The SQLite helper uses the built-in `node:sqlite` module. SQLite contents are not application-encrypted by this helper, so protect the database with operating-system permissions and encrypted storage where appropriate. Back up session data securely.
 
 ```js
-import makeWASocket, { useSqliteAuthState } from '@iamvanss/baileys'
+import makeWASocket, { useSqliteAuthState } from '@stainn/baileys'
 
 const { state, saveCreds } = await useSqliteAuthState('./auth/auth.db')
 const sock = makeWASocket({ auth: state })
@@ -140,7 +140,7 @@ sock.ev.on('creds.update', saveCreds)
 `createSessionPool()` manages multiple named sockets, reconnect backoff, logout removal and explicit cleanup. `createCommandHandler()` loads ESM command modules from a trusted directory; each module exports a `name`, an `execute(context)` function, and optional `aliases`.
 
 ```js
-import { createSessionPool, createCommandHandler, createRateLimiter } from '@iamvanss/baileys'
+import { createSessionPool, createCommandHandler, createRateLimiter } from '@stainn/baileys'
 
 const pool = createSessionPool({ makeSocket: async sessionId => createSocketForSession(sessionId) })
 const socket = await pool.add('primary')
