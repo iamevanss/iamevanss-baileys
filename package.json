@@ -1,5 +1,5 @@
 {
-  "name": "@iamvanss/baileys",
+  "name": "@stainn/baileys",
   "version": "0.1.0",
   "description": "STAIN-enhanced WhatsApp Web API built on the official security-patched Baileys 7.3.1 protocol engine, with pairing validation, rich messages, SQLite auth and session utilities.",
   "type": "module",
@@ -30,7 +30,7 @@
   "license": "MIT",
   "author": "Evans (Vanss)",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.5.0"
   },
   "scripts": {
     "build": "node scripts/validate-package.mjs",
